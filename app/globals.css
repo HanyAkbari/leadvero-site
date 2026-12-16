@@ -1,26 +1,436 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: dark;
+
+  --background: #090909;
+  --background-secondary: #141414;
+  --surface: #1f1f1f;
+
+  --foreground: #ffffff;
+  --foreground-secondary: #a1a1aa;
+
+  --silver: #c0c0c0;
+  --border: #333333;
 }
 
 @theme inline {
   --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-background-secondary: var(--background-secondary);
+  --color-surface: var(--surface);
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-foreground: var(--foreground);
+  --color-foreground-secondary: var(--foreground-secondary);
+
+  --color-silver: var(--silver);
+  --color-border: var(--border);
+
+  --font-sans: var(--font-inter);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-inter), Arial, Helvetica, sans-serif;
+}
+
+/* LeadVero Responsive Typography */
+
+.lv-eyebrow {
+  font-size: 0.75rem;
+  line-height: 1.125rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--foreground-secondary);
+}
+
+.lv-hero-title {
+  font-size: 2.25rem;
+  line-height: 2.75rem;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+}
+
+.lv-section-title {
+  font-size: 1.75rem;
+  line-height: 2.25rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.lv-body,
+.lv-hero-description {
+  font-size: 1rem;
+  line-height: 1.5rem;
+  font-weight: 400;
+  color: var(--foreground-secondary);
+}
+
+/* Tablet */
+
+@media (min-width: 768px) {
+  .lv-hero-title {
+    font-size: 3rem;
+    line-height: 3.5rem;
+  }
+
+  .lv-section-title {
+    font-size: 2.5rem;
+    line-height: 3rem;
+  }
+
+  .lv-body,
+  .lv-hero-description {
+    font-size: 1.125rem;
+    line-height: 1.75rem;
+  }
+}
+
+/* Desktop */
+
+@media (min-width: 1200px) {
+  .lv-hero-title {
+    font-size: 4rem;
+    line-height: 4.5rem;
+  }
+
+  .lv-section-title {
+    font-size: 3rem;
+    line-height: 3.5rem;
+  }
+
+  .lv-hero-description {
+    font-size: 1.25rem;
+    line-height: 1.875rem;
+  }
+}
+
+/* LeadVero Responsive Spacing */
+
+:root {
+  --lv-container-max: 90rem;
+  --lv-gutter: 1.5rem;
+  --lv-section-padding: 3rem;
+  --lv-section-gap: 2rem;
+  --lv-card-gap: 1rem;
+}
+
+.lv-container {
+  width: 100%;
+  max-width: var(--lv-container-max);
+  margin-inline: auto;
+  padding-inline: var(--lv-gutter);
+}
+
+.lv-section {
+  padding-block: var(--lv-section-padding);
+}
+
+.lv-section-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lv-section-gap);
+}
+
+.lv-card-grid {
+  display: grid;
+  gap: var(--lv-card-gap);
+}
+
+/* Tablet and Desktop */
+
+@media (min-width: 768px) {
+  :root {
+    --lv-gutter: 4rem;
+    --lv-section-padding: 5rem;
+    --lv-section-gap: 3rem;
+    --lv-card-gap: 1.5rem;
+  }
+}
+
+/* LeadVero Button System */
+
+.lv-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 16px 24px;
+  min-height: 56px;
+  border: none;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 1rem;
+  line-height: 1.5rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.lv-button svg {
+  flex-shrink: 0;
+}
+
+.lv-button--full {
+  width: 100%;
+}
+
+/* Primary Button */
+
+.lv-button--primary {
+  background-color: var(--foreground);
+  color: var(--background);
+}
+
+.lv-button--primary:hover {
+  background-color: #e5e5e5;
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.15);
+}
+
+.lv-button--primary:active {
+  background-color: var(--foreground-secondary);
+  box-shadow: none;
+}
+
+/* Secondary Button */
+
+.lv-button--secondary {
+  background-color: transparent;
+  color: var(--silver);
+  box-shadow: inset 0 0 0 1px var(--silver);
+}
+
+.lv-button--secondary:hover {
+  background-color: var(--surface);
+  color: var(--foreground);
+}
+
+.lv-button--secondary:active {
+  background-color: var(--border);
+}
+
+/* Text Button */
+
+.lv-button--text {
+  background-color: transparent;
+  color: var(--silver);
+  padding: 0;
+  min-height: 44px;
+}
+
+.lv-button--text:hover {
+  color: var(--foreground);
+}
+
+.lv-button--text:active {
+  color: var(--foreground-secondary);
+}
+
+/* Disabled States */
+
+.lv-button:disabled,
+.lv-button[aria-disabled="true"] {
+  opacity: 1;
+  color: #737373;
+  cursor: not-allowed;
+  pointer-events: none;
+  box-shadow: none;
+}
+
+.lv-button--primary:disabled,
+.lv-button--primary[aria-disabled="true"] {
+  background-color: var(--border);
+  color: #737373;
+}
+
+.lv-button--secondary:disabled,
+.lv-button--secondary[aria-disabled="true"] {
+  background-color: transparent;
+  box-shadow: inset 0 0 0 1px var(--border);
+}
+
+.lv-button--text:disabled,
+.lv-button--text[aria-disabled="true"] {
+  background-color: transparent;
+  color: #737373;
+}
+
+/* Keyboard Accessibility */
+
+.lv-button:focus-visible {
+  outline: 2px solid var(--silver);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lv-button {
+    transition: none;
+  }
+}
+/* LeadVero Form System */
+
+.lv-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+}
+
+/* Field Label */
+
+.lv-field-label {
+  font-family: inherit;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 500;
+  color: var(--foreground);
+}
+
+/* Input Container */
+
+.lv-input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 58px;
+  padding: 16px;
+  border: 1px solid #555555;
+  border-radius: 8px;
+  background-color: var(--background-secondary);
+  color: var(--foreground);
+  font-family: inherit;
+  font-size: 1rem;
+  line-height: 1.5rem;
+  font-weight: 400;
+  transition:
+    border-color 150ms ease,
+    background-color 150ms ease;
+}
+
+/* Placeholder */
+
+.lv-input::placeholder {
+  color: var(--foreground-secondary);
+  opacity: 1;
+}
+
+/* Focused State */
+
+.lv-input:focus {
+  border-color: var(--foreground);
+  outline: none;
+}
+
+/* Error State */
+
+.lv-input--error,
+.lv-input[aria-invalid="true"] {
+  border-color: #ef4444;
+}
+
+.lv-input--error:focus,
+.lv-input[aria-invalid="true"]:focus {
+  border-color: #ef4444;
+  outline: 1px solid var(--foreground);
+  outline-offset: 2px;
+}
+
+/* Error Message */
+
+.lv-field-error {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 400;
+  color: #ef4444;
+}
+
+/* Disabled State */
+
+.lv-field--disabled .lv-field-label {
+  color: #737373;
+}
+
+.lv-input:disabled {
+  background-color: var(--background-secondary);
+  border-color: var(--border);
+  color: #737373;
+  cursor: not-allowed;
+  opacity: 1;
+}
+
+.lv-input:disabled::placeholder {
+  color: #737373;
+}
+
+/* Reduced Motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .lv-input {
+    transition: none;
+  }
+}
+
+/* LeadVero Textarea */
+
+.lv-textarea {
+  min-height: 160px;
+  height: 160px;
+  resize: vertical;
+}
+
+.lv-textarea:disabled {
+  resize: none;
+}
+/* LeadVero Select System */
+
+.lv-select-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.lv-select {
+  appearance: none;
+  padding-right: 48px;
+  cursor: pointer;
+}
+
+.lv-select:has(option[value=""]:checked) {
+  color: var(--foreground-secondary);
+}
+
+.lv-select-icon {
+  position: absolute;
+  top: 50%;
+  right: 16px;
+  transform: translateY(-50%);
+  color: var(--silver);
+  pointer-events: none;
+}
+
+/* Dropdown Options */
+
+.lv-select option {
+  background-color: var(--background-secondary);
+  color: var(--foreground);
+}
+
+.lv-select option:disabled {
+  color: var(--foreground-secondary);
+}
+
+/* Disabled State */
+
+.lv-select:disabled {
+  color: #737373;
+  cursor: not-allowed;
+}
+
+.lv-select:disabled + .lv-select-icon {
+  color: #737373;
 }
