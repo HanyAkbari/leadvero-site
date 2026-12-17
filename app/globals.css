@@ -644,7 +644,9 @@ body {
 /* LeadVero Header */
 
 .lv-header {
-  position: relative;
+  position: sticky;
+  top: 0;
+  z-index: 100;
   width: 100%;
   background-color: var(--background);
 }
@@ -1064,4 +1066,403 @@ body {
   object-position: center;
 }
 
+
+/* LeadVero Responsive Hero Section */
+
+.lv-hero {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 48px 24px;
+  background-color: var(--background);
+}
+
+.lv-hero-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  width: 100%;
+  max-width: 1000px;
+  text-align: center;
+}
+
+/* Hero Eyebrow */
+
+.lv-hero .lv-eyebrow {
+  font-size: 0.75rem;
+  line-height: 1.125rem;
+  letter-spacing: 0.2em;
+}
+
+/* Hero Heading */
+
+.lv-hero .lv-hero-title {
+  width: 100%;
+  color: var(--silver);
+}
+
+.lv-hero-title span {
+  display: block;
+}
+
+/* Hero Description */
+
+.lv-hero .lv-hero-description {
+  width: 100%;
+  max-width: 680px;
+}
+
+/* Hero Action Buttons */
+
+.lv-hero-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  gap: 16px;
+  width: 100%;
+}
+
+.lv-hero-actions .lv-button {
+  width: 100%;
+}
+
+/* Tablet */
+
+@media (min-width: 768px) {
+  .lv-hero {
+    min-height: 400px;
+    padding: 48px 40px;
+  }
+
+  .lv-hero-actions {
+    flex-direction: row;
+    align-items: center;
+    width: auto;
+  }
+
+  .lv-hero-actions .lv-button {
+    width: auto;
+  }
+}
+
+/* Desktop */
+
+@media (min-width: 1200px) {
+  .lv-hero {
+    min-height: 480px;
+    padding: 48px 64px;
+  }
+
+  .lv-hero .lv-eyebrow {
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+  }
+}
+
+
+
+/* LeadVero Shared Section Heading */
+
+.lv-section-heading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  max-width: 800px;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.lv-section-heading .lv-eyebrow {
+  letter-spacing: 0.2em;
+}
+
+.lv-section-heading .lv-section-title {
+  color: var(--silver);
+}
+
+.lv-section-heading .lv-section-title span {
+  display: block;
+}
+
+.lv-section-heading .lv-body {
+  max-width: 680px;
+}
+
+/* LeadVero Shared Section Actions */
+
+.lv-section-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+/* LeadVero Services Grid */
+
+.lv-services-grid {
+  grid-template-columns: minmax(0, 1fr);
+  align-items: stretch;
+}
+
+.lv-services-grid > * {
+  height: 100%;
+}
+
+/* Tablet */
+
+@media (min-width: 768px) {
+  .lv-services-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Desktop */
+
+@media (min-width: 1200px) {
+  .lv-services-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Sticky Navigation Anchor Offset */
+
+html {
+  scroll-padding-top: 100px;
+}
+
+
+/* LeadVero Responsive Portfolio Grid */
+
+.lv-portfolio-grid {
+  grid-template-columns: minmax(0, 1fr);
+  align-items: stretch;
+}
+
+.lv-portfolio-grid > * {
+  height: 100%;
+}
+
+/* Tablet and Desktop */
+
+@media (min-width: 768px) {
+  .lv-portfolio-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* =========================================
+   About Section
+   ========================================= */
+
+.lv-about-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: 32px;
+}
+
+.lv-about-image {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 13 / 10;
+  overflow: hidden;
+  border-radius: 16px;
+}
+
+.lv-about-artwork {
+  object-fit: cover;
+  object-position: center;
+}
+
+.lv-about-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+  min-width: 0;
+}
+
+.lv-about-content .lv-section-title {
+  text-align: left;
+}
+
+.lv-about-content .lv-body {
+  text-align: left;
+}
+
+.lv-about-features {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  padding-top: 24px;
+  border-top: 1px solid #262626;
+  list-style: none;
+  margin: 0;
+}
+
+.lv-about-feature {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+  color: #d4d4d4;
+}
+
+.lv-about-feature-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+  background-color: #202020;
+  border: 1px solid #333333;
+  color: #ffffff;
+}
+
+.lv-about-action {
+  display: flex;
+  width: 100%;
+}
+
+/* Mobile */
+
+@media (max-width: 767px) {
+  .lv-about-content {
+    gap: 20px;
+  }
+
+  .lv-about-action > a {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* Tablet */
+
+@media (min-width: 768px) {
+  .lv-about-grid {
+    gap: 48px;
+  }
+
+  .lv-about-feature {
+    font-size: 18px;
+    line-height: 28px;
+  }
+}
+
+/* Desktop */
+
+@media (min-width: 1024px) {
+  .lv-about-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 64px;
+  }
+}
+
+/* About Section Heading Correction */
+
+.lv-about-content .lv-section-title span {
+  display: block;
+}
+
+/* =========================================
+   Process Section
+   ========================================= */
+
+.lv-process-grid {
+  grid-template-columns: minmax(0, 1fr);
+  align-items: stretch;
+}
+
+.lv-process-grid .lv-process-card {
+  height: 100%;
+  min-width: 0;
+}
+
+.lv-section-heading .lv-section-title span {
+  display: block;
+}
+
+/* Tablet */
+
+@media (min-width: 768px) {
+  .lv-process-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Desktop */
+
+@media (min-width: 1200px) {
+  .lv-process-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* =========================================
+   Call to Action Section
+   ========================================= */
+
+.lv-cta-section {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 360px;
+}
+
+.lv-cta-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  text-align: center;
+  width: 100%;
+}
+
+.lv-cta-action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+/* Mobile */
+
+@media (max-width: 767px) {
+  .lv-cta-content {
+    gap: 24px;
+  }
+
+  .lv-cta-action > a {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* Tablet */
+
+@media (min-width: 768px) {
+  .lv-cta-section {
+    min-height: 400px;
+  }
+}
+
+/* Desktop */
+
+@media (min-width: 1024px) {
+  .lv-cta-section {
+    min-height: 480px;
+  }
+}
 
