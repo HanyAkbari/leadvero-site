@@ -8,6 +8,8 @@ type PortfolioCardProps = {
   title: string;
   description: string;
   href: string;
+  id?: string;
+  actionLabel?: string;
   className?: string;
 };
 
@@ -18,10 +20,15 @@ export default function PortfolioCard({
   title,
   description,
   href,
+  id,
+  actionLabel = "View Project",
   className = "",
 }: PortfolioCardProps) {
   return (
-    <article className={`lv-portfolio-card ${className}`}>
+    <article
+      id={id}
+      className={`lv-portfolio-card ${className}`}
+    >
 
       <div className="lv-portfolio-card-image">
         <Image
@@ -52,7 +59,7 @@ export default function PortfolioCard({
 
         <div className="lv-portfolio-card-action">
           <Button variant="text" href={href}>
-            View Project
+            {actionLabel}
             <span className="sr-only">: {title}</span>
           </Button>
         </div>
@@ -62,3 +69,4 @@ export default function PortfolioCard({
     </article>
   );
 }
+
