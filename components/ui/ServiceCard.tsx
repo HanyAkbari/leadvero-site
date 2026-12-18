@@ -6,6 +6,8 @@ type ServiceCardProps = {
   title: string;
   description: string;
   href: string;
+  id?: string;
+  actionLabel?: string;
   className?: string;
 };
 
@@ -14,10 +16,15 @@ export default function ServiceCard({
   title,
   description,
   href,
+  id,
+  actionLabel = "Learn More",
   className = "",
 }: ServiceCardProps) {
   return (
-    <article className={`lv-service-card ${className}`}>
+    <article
+      id={id}
+      className={`lv-service-card ${className}`}
+    >
 
       <div className="lv-service-card-content">
 
@@ -41,11 +48,15 @@ export default function ServiceCard({
 
       <div className="lv-service-card-action">
         <Button variant="text" href={href}>
-          Learn More
-          <span className="sr-only"> about {title}</span>
+          {actionLabel}
+          <span className="sr-only">
+            {actionLabel === "Learn More" ? " about " : " with "}
+            {title}
+          </span>
         </Button>
       </div>
 
     </article>
   );
 }
+
