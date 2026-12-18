@@ -2,6 +2,10 @@ import Image from "next/image";
 import { Target, Layers, BrainCircuit } from "lucide-react";
 import Button from "@/components/ui/Button";
 
+type AboutSectionProps = {
+  variant?: "home" | "about";
+};
+
 const features = [
   {
     icon: Target,
@@ -17,7 +21,11 @@ const features = [
   },
 ];
 
-export default function AboutSection() {
+export default function AboutSection({
+  variant = "home",
+}: AboutSectionProps) {
+  const isAboutPage = variant === "about";
+
   return (
     <section
       className="lv-section"
@@ -41,6 +49,7 @@ export default function AboutSection() {
         {/* About Content */}
 
         <div className="lv-about-content">
+
           <p className="lv-eyebrow">
             Who We Are
           </p>
@@ -49,16 +58,23 @@ export default function AboutSection() {
             className="lv-section-title"
             id="about-heading"
           >
-            <span>Beyond digital.</span>
-            <span>Built with purpose.</span>
+            <span>
+              {isAboutPage
+                ? "Your digital partner."
+                : "Beyond digital."}
+            </span>
+
+            <span>
+              {isAboutPage
+                ? "Built for the future."
+                : "Built with purpose."}
+            </span>
           </h2>
 
           <p className="lv-body">
-            We bring creativity, technology, and intelligence
-            together to help businesses move forward with
-            confidence. Our approach combines strategic
-            thinking, purposeful design, and intelligent
-            automation to create meaningful digital experiences.
+            {isAboutPage
+              ? "LeadVero is a digital solutions company focused on helping businesses strengthen their online presence, streamline operations, and unlock new growth opportunities. Our approach connects digital marketing, creative design, web development, and intelligent automation into one cohesive strategy."
+              : "We bring creativity, technology, and intelligence together to help businesses move forward with confidence. Our approach combines strategic thinking, purposeful design, and intelligent automation to create meaningful digital experiences."}
           </p>
 
           {/* About Features */}
@@ -83,10 +99,10 @@ export default function AboutSection() {
           <div className="lv-about-action">
             <Button
               variant="secondary"
-              href="/about"
+              href={isAboutPage ? "/contact" : "/about"}
               showIcon
             >
-              About LeadVero
+              {isAboutPage ? "Contact Us" : "About LeadVero"}
             </Button>
           </div>
 
