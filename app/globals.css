@@ -1466,3 +1466,81 @@ html {
   }
 }
 
+/* LeadVero Contact Section */
+
+.lv-contact-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 32px;
+}
+
+.lv-contact-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+  min-width: 0;
+}
+
+.lv-contact-content .lv-section-title {
+  text-align: left;
+}
+
+.lv-contact-content .lv-section-title span {
+  display: block;
+}
+
+.lv-contact-content .lv-body {
+  text-align: left;
+}
+
+/* Project Inquiry Form */
+
+.lv-contact-form {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 24px;
+  width: 100%;
+  min-width: 0;
+  padding: 24px;
+  background-color: var(--background-secondary);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.lv-contact-required {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: var(--foreground-secondary);
+}
+
+.lv-contact-status {
+  font-size: 0.875rem;
+  line-height: 1.5rem;
+  color: var(--foreground-secondary);
+  text-align: center;
+}
+
+/* Tablet */
+
+@media (min-width: 768px) {
+  .lv-contact-grid {
+    gap: 48px;
+  }
+
+  .lv-contact-form {
+    padding: 32px;
+  }
+}
+
+/* Desktop */
+
+@media (min-width: 1024px) {
+  .lv-contact-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 64px;
+  }
+}
+
