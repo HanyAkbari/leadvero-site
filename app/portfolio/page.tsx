@@ -28,7 +28,7 @@ export default function PortfolioPage() {
           description="Explore our digital concepts and solutions, where creativity, technology, and strategic thinking come together."
           primaryAction={{
             label: "Start A Project",
-            href: "/contact",
+            href: "/contact#project-inquiry",
             showIcon: true,
           }}
           secondaryAction={{

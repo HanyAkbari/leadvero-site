@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import type { FormEvent } from "react";
 import { useSearchParams } from "next/navigation";
 
@@ -8,33 +8,9 @@ import Input from "@/components/ui/Input";
 import Select from "@/components/ui/Select";
 import Textarea from "@/components/ui/Textarea";
 import Button from "@/components/ui/Button";
+import Turnstile from "@/components/ui/Turnstile";
 
-const serviceOptions = [
-  {
-    value: "digital-marketing",
-    label: "Digital Marketing",
-  },
-  {
-    value: "social-media-management",
-    label: "Social Media Management",
-  },
-  {
-    value: "web-development",
-    label: "Web Development",
-  },
-  {
-    value: "ai-business-automation",
-    label: "AI & Business Automation",
-  },
-  {
-    value: "ui-ux-design",
-    label: "UI/UX Design",
-  },
-  {
-    value: "ai-lead-capture",
-    label: "AI Lead Capture",
-  },
-];
+import { serviceOptions } from "@/lib/contact";
 
 function ContactFormContent() {
   const searchParams = useSearchParams();
@@ -47,23 +23,107 @@ function ContactFormContent() {
     : "";
 
   const [message, setMessage] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  const [turnstileToken, setTurnstileToken] = useState("");
+  const [verificationAttempt, setVerificationAttempt] =
+    useState(0);
+
+  useEffect(() => {
+    if (window.location.hash !== "#project-inquiry") {
+      return;
+    }
+
+    const frame = window.requestAnimationFrame(() => {
+      document
+        .getElementById("project-inquiry")
+        ?.scrollIntoView({
+          behavior: "auto",
+          block: "start",
+        });
+    });
+
+    return () => window.cancelAnimationFrame(frame);
+  }, [selectedService]);
+
+  function resetVerification() {
+    setTurnstileToken("");
+    setVerificationAttempt((previous) => previous + 1);
+  }
+
+  async function handleSubmit(
+    event: FormEvent<HTMLFormElement>
+  ) {
     event.preventDefault();
 
-    setMessage(
-      "Email submission is not connected yet."
-    );
+    if (isSubmitting) return;
+
+    if (!turnstileToken) {
+      setMessage(
+        "Please complete the security verification."
+      );
+      return;
+    }
+
+    const form = event.currentTarget;
+    const formData = new FormData(form);
+
+    const inquiry = {
+      fullName: formData.get("fullName"),
+      email: formData.get("email"),
+      company: formData.get("company"),
+      phone: formData.get("phone"),
+      service: formData.get("service"),
+      projectDetails: formData.get("projectDetails"),
+      turnstileToken,
+    };
+
+    setIsSubmitting(true);
+    setMessage("");
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(inquiry),
+      });
+
+      const result = await response.json();
+
+      if (!response.ok || result.success !== true) {
+        setMessage(
+          typeof result.error === "string"
+            ? result.error
+            : "Unable to submit your inquiry. Please try again."
+        );
+
+        resetVerification();
+        setIsSubmitting(false);
+        return;
+      }
+
+      window.location.replace("/contact/thank-you");
+
+    } catch {
+      setMessage(
+        "Something went wrong. Please try again."
+      );
+
+      resetVerification();
+      setIsSubmitting(false);
+    }
   }
 
   return (
     <form
       className="lv-contact-form"
       aria-labelledby="inquiry-heading"
+      aria-busy={isSubmitting}
       method="post"
       onSubmit={handleSubmit}
     >
-
       <h3
         className="lv-card-title"
         id="inquiry-heading"
@@ -78,6 +138,7 @@ function ContactFormContent() {
         placeholder="Enter your full name"
         autoComplete="name"
         maxLength={100}
+        disabled={isSubmitting}
         required
       />
 
@@ -88,6 +149,7 @@ function ContactFormContent() {
         placeholder="Enter your email address"
         autoComplete="email"
         maxLength={254}
+        disabled={isSubmitting}
         required
       />
 
@@ -98,6 +160,7 @@ function ContactFormContent() {
         placeholder="Enter your company name"
         autoComplete="organization"
         maxLength={150}
+        disabled={isSubmitting}
       />
 
       <Input
@@ -107,6 +170,7 @@ function ContactFormContent() {
         placeholder="Enter your phone number"
         autoComplete="tel"
         maxLength={30}
+        disabled={isSubmitting}
       />
 
       <Select
@@ -116,6 +180,7 @@ function ContactFormContent() {
         placeholder="Select a service"
         options={serviceOptions}
         defaultValue={selectedService}
+        disabled={isSubmitting}
         required
       />
 
@@ -125,6 +190,7 @@ function ContactFormContent() {
         placeholder="Tell us about your project..."
         rows={6}
         maxLength={5000}
+        disabled={isSubmitting}
         required
       />
 
@@ -132,13 +198,21 @@ function ContactFormContent() {
         * Required fields
       </p>
 
+      {/* Security Verification */}
+
+      <Turnstile
+        key={verificationAttempt}
+        onTokenChange={setTurnstileToken}
+      />
+
       <Button
         variant="primary"
         type="submit"
         fullWidth
-        showIcon
+        showIcon={!isSubmitting}
+        disabled={isSubmitting || !turnstileToken}
       >
-        Submit Inquiry
+        {isSubmitting ? "Submitting..." : "Submit Inquiry"}
       </Button>
 
       {message && (
@@ -149,22 +223,29 @@ function ContactFormContent() {
           {message}
         </p>
       )}
-
     </form>
   );
 }
 
 export default function ContactForm() {
   return (
-    <Suspense
-      fallback={
-        <div className="lv-contact-form" role="status">
-          Loading inquiry form...
-        </div>
-      }
+    <div
+      id="project-inquiry"
+      className="min-w-0 scroll-mt-28"
     >
-      <ContactFormContent />
-    </Suspense>
+      <Suspense
+        fallback={
+          <div
+            className="lv-contact-form"
+            role="status"
+          >
+            Loading inquiry form...
+          </div>
+        }
+      >
+        <ContactFormContent />
+      </Suspense>
+    </div>
   );
 }
 

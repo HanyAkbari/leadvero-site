@@ -29,7 +29,7 @@ export default function AboutPage() {
           description="We combine creative strategy, modern technology, and artificial intelligence to help businesses grow, adapt, and succeed in an evolving digital world."
           primaryAction={{
             label: "Start A Project",
-            href: "/contact",
+            href: "/contact#project-inquiry",
             showIcon: true,
           }}
           secondaryAction={{

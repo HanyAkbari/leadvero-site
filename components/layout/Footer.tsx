@@ -135,7 +135,7 @@ export default function Footer({
             </h2>
 
             <Link
-              href="/contact"
+              href="/contact#project-inquiry"
               className="lv-footer-link"
             >
               Contact Us

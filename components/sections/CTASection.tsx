@@ -15,7 +15,7 @@ export default function CTASection({
   subtitle = "Our expertise.",
   description = "Let's create something meaningful and move your business forward.",
   buttonLabel = "Start A Project",
-  buttonHref = "/contact",
+  buttonHref = "/contact#project-inquiry",
 }: CTASectionProps) {
   return (
     <section

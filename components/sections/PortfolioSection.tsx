@@ -82,7 +82,7 @@ export default function PortfolioSection({
               description={project.description}
               href={
                 isPortfolioPage
-                  ? `/contact?service=${project.service}`
+                  ? `/contact?service=${project.service}#project-inquiry`
                   : `/portfolio#${project.id}`
               }
               actionLabel={

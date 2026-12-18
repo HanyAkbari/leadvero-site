@@ -94,7 +94,6 @@ export default function ServicesSection({
                 ? "Six core services."
                 : "Intelligent solutions."}
             </span>
-
             <span>
               {isServicesPage
                 ? "One connected strategy."
@@ -126,7 +125,7 @@ export default function ServicesSection({
               }
               href={
                 isServicesPage
-                  ? `/contact?service=${service.id}`
+                  ? `/contact?service=${service.id}#project-inquiry`
                   : `/services#${service.id}`
               }
               actionLabel={

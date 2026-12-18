@@ -29,7 +29,7 @@ export default function ServicesPage() {
           description="From digital marketing and web development to AI-powered automation, we deliver intelligent solutions designed to move your business forward."
           primaryAction={{
             label: "Start A Project",
-            href: "/contact",
+            href: "/contact#project-inquiry",
             showIcon: true,
           }}
           secondaryAction={{

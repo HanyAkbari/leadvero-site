@@ -99,7 +99,11 @@ export default function AboutSection({
           <div className="lv-about-action">
             <Button
               variant="secondary"
-              href={isAboutPage ? "/contact" : "/about"}
+              href={
+                isAboutPage
+                  ? "/contact#project-inquiry"
+                  : "/about"
+              }
               showIcon
             >
               {isAboutPage ? "Contact Us" : "About LeadVero"}

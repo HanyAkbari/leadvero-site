@@ -97,7 +97,7 @@ function HeaderContent({
         <div className="lv-header-actions">
 
           <div className="lv-header-cta">
-            <Button href="/contact">
+            <Button href="/contact#project-inquiry">
               Get Started
             </Button>
           </div>
@@ -158,7 +158,10 @@ function HeaderContent({
         ))}
 
         <div className="lv-mobile-menu-cta">
-          <Button href="/contact" fullWidth>
+          <Button
+            href="/contact#project-inquiry"
+            fullWidth
+          >
             Get Started
           </Button>
         </div>
